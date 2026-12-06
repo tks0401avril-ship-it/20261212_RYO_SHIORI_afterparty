@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二次会 受付リスト</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#16233a;--sub:#66738a;--line:#dde2ea;--ok:#1f7a5a;--okbg:#e3f3ec;--warn:#b4541a;--warnbg:#fbece1;--bride:#c2456f;--groom:#2f62b5;--btn:#16233a;--btnfg:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--ink:#e8edf6;--sub:#93a0b8;--line:#2a3652;--ok:#5fd0a2;--okbg:#14352b;--warn:#f0a06b;--warnbg:#3a2616;--bride:#ef8fb0;--groom:#8db4f2;--btn:#e8edf6;--btnfg:#0f1624}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--ink:#e8edf6;--sub:#93a0b8;--line:#2a3652;--ok:#5fd0a2;--okbg:#14352b;--warn:#f0a06b;--warnbg:#3a2616;--bride:#ef8fb0;--groom:#8db4f2;--btn:#e8edf6;--btnfg:#0f1624}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font-size:18px;margin:0;font-weight:700}
+.count{font-size:15px;color:var(--sub)}
+.count b{font-size:28px;color:var(--ok);font-weight:800;letter-spacing:.02em}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tabs button{flex:1;font:inherit;font-size:14px;padding:9px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px}
+.tabs button[aria-pressed="true"]{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+main{padding:10px 14px 10px}
+.foot{text-align:center;padding:0 14px 96px}
+.foot button{font:inherit;font-size:13px;color:var(--sub);background:none;border:0;text-decoration:underline;padding:10px}
+.g{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.g .tap{flex:1;display:flex;align-items:center;gap:12px;padding:12px;text-align:left;font:inherit;color:inherit;background:none;border:0;min-height:68px}
+.chk{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:22px;font-weight:800;color:transparent}
+.g.in{background:var(--okbg);border-color:var(--ok)}
+.g.in .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.nm{font-size:18px;font-weight:700;line-height:1.3}
+.kn{font-size:12px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:12px}
+.tag{padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.t-b{color:var(--bride)}.t-g{color:var(--groom)}.t-p{color:var(--ok)}.t-d{color:var(--warn);background:var(--warnbg)}
+.memo{font-size:13px;color:var(--sub);margin-top:2px}
+.fee{flex:none;width:76px;border:0;border-left:1px solid var(--line);background:var(--warnbg);color:var(--warn);font:inherit;font-size:13px;font-weight:700;padding:6px}
+.sec{font-size:14px;font-weight:700;margin:16px 2px 6px;padding-left:8px;border-left:4px solid currentColor}.s-b{color:var(--bride)}.s-g{color:var(--groom)}
+.note b{color:var(--ink);font-size:15px}
+.q{font-size:17px;font-weight:700;margin:4px 0 14px}
+.yn{display:flex;gap:10px}
+.yn button{flex:1;height:96px;font:inherit;font-size:26px;font-weight:800;border:0;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.yn small{font-size:12px;font-weight:600;opacity:.9}
+.yn .yes{background:var(--ok)}
+.yn .no{background:var(--warn)}
+.yn .pp{background:#e60033}
+.empty{text-align:center;color:var(--sub);padding:36px 12px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+.fab button,.act{font:inherit;font-weight:700;border:0;border-radius:99px;padding:13px 18px;background:var(--btn);color:var(--btnfg);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.act.sub{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+dialog{width:min(92vw,460px);border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{font-size:17px;margin:0 0 10px}
+dialog label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+.row{display:flex;gap:8px;margin-top:14px}.row .act{flex:1}
+textarea{min-height:170px;font-size:14px}
+.note{font-size:12px;color:var(--sub);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>二次会 受付</h1><div class="count"><b id="n-in">0</b> / <span id="n-all">0</span> 名</div></div>
+  <div class="note">会費7,000円(現金・PayPay)　集金 <b id="n-paid">0</b>名 <b id="n-amt">0</b>円(現金 <b id="n-cash">0</b>・PayPay <b id="n-pp">0</b>)　未集金 <b id="n-unpaid">0</b>名</div>
+  <div class="bar"><i id="bar"></i></div>
+  <input id="q" type="search" placeholder="名前・ふりがなで検索" autocomplete="off">
+  <div class="tabs" id="tabs">
+    <button data-f="all" aria-pressed="true">すべて</button>
+    <button data-f="todo" aria-pressed="false">未受付</button>
+    <button data-f="done" aria-pressed="false">受付済</button>
+    
+  </div>
+</header>
+<main id="list"></main>
+<div class="foot"><button id="b-reset">受付状況をリセット</button></div>
+<div class="fab"><button id="b-add">＋ 追加</button></div>
+
+<dialog id="d-pay">
+  <h2 id="p-name"></h2>
+  <p class="q">会費7,000円を集金しましたか？</p>
+  <div class="yn" id="p-step1"><button class="yes" id="p-yes">YES<small>集金した</small></button><button class="no" id="p-no">NO<small>まだ</small></button></div>
+  <div id="p-step2" style="display:none"><p class="q">支払い方法は？</p><div class="yn"><button class="yes" id="p-cash">現金</button><button class="pp" id="p-pp">PayPay</button></div><div class="row"><button class="act sub" id="p-back">戻る</button></div></div>
+  <div class="row"><button class="act sub" id="p-undo">受付を取り消す</button><button class="act sub" data-close>閉じる</button></div>
+</dialog>
+
+<dialog id="d-add">
+  <h2>ゲストを追加</h2>
+  <label for="a-name">お名前</label><input id="a-name">
+  <label for="a-kana">ふりがな</label><input id="a-kana">
+  <label for="a-side">新郎側 / 新婦側</label>
+  <select id="a-side"><option value="g">新郎側</option><option value="b">新婦側</option></select>
+  <label for="a-fee">会費</label>
+  <select id="a-fee"><option value="d">当日払い</option><option value="p">会費済</option></select>
+  <label for="a-memo">備考</label><input id="a-memo">
+  <div class="row"><button class="act sub" data-close>閉じる</button><button class="act" id="a-save">追加する</button></div>
+</dialog>
+
+<dialog id="d-reset">
+  <h2>受付状況をリセット</h2>
+  <p class="q">全員を「未受付」に戻し、集金の記録も消します。元に戻せません。</p>
+  <div class="row"><button class="act sub" data-close>やめる</button><button class="act" id="r-ok">リセットする</button></div>
+</dialog>
+
+<script>
+(function(){
+var KEY="nijikai-uketsuke-v4";
+var sample=[
+ {id:1,name:"秋末 麻希",kana:"あきすえ まき",side:"g",fee:"d",memo:"大学友人"},
+ {id:2,name:"大楽 享平",kana:"だいらく きょうへい",side:"g",fee:"d",memo:"友人"},
+ {id:3,name:"小松 大貴",kana:"こまつ だいき",side:"g",fee:"d",memo:"元同僚"},
+ {id:4,name:"風間 龍将",kana:"かざま たつまさ",side:"g",fee:"d",memo:"元同僚"},
+ {id:5,name:"三上 月丸",kana:"みかみ つきまる",side:"g",fee:"d",memo:"友人"},
+ {id:6,name:"那須 寛太",kana:"なす かんた",side:"g",fee:"d",memo:"娘"},
+ {id:7,name:"大橋 亮太",kana:"おおはし りょうた",side:"g",fee:"d",memo:"友人"},
+ {id:8,name:"櫻井 雄大",kana:"さくらい ゆうた",side:"g",fee:"d",memo:"大学友人"},
+ {id:9,name:"杉浦 優太",kana:"すぎうら ゆうた",side:"g",fee:"d",memo:"大学後輩"},
+ {id:10,name:"村上 民羽",kana:"むらかみ みう",side:"g",fee:"d",memo:"大学友人"},
+ {id:11,name:"原 真緒",kana:"はら まお",side:"g",fee:"d",memo:"大学後輩"},
+ {id:12,name:"嶋田 萌咲",kana:"しまだ もえ",side:"g",fee:"d",memo:"友人"},
+ {id:13,name:"印口 臨人",kana:"おしぐち りんど",side:"g",fee:"d",memo:"大学友人"},
+ {id:14,name:"高木 凌",kana:"たかぎ りょう",side:"g",fee:"d",memo:"友人"},
+ {id:15,name:"小林 隼人",kana:"こばやし はやと",side:"g",fee:"d",memo:"友人"},
+ {id:16,name:"木村 力",kana:"きむら りき",side:"g",fee:"d",memo:"友人"},
+ {id:17,name:"日下 玲香",kana:"くさか れいか",side:"b",fee:"d",memo:"友人"},
+ {id:18,name:"奥村 祐斗",kana:"おくむら ゆうと",side:"g",fee:"d",memo:"高校友人"},
+ {id:19,name:"野村 友暉",kana:"のむら ともき",side:"g",fee:"d",memo:"元同僚"},
+ {id:20,name:"岡野 茜音",kana:"おかの あかね",side:"g",fee:"d",memo:"友人"},
+ {id:21,name:"石井 亜見",kana:"いしい あみ",side:"b",fee:"d",memo:"高校友人"},
+ {id:22,name:"葉山 熙大",kana:"はやま ひろまさ",side:"g",fee:"d",memo:"元同僚"},
+ {id:23,name:"水野谷 誠也",kana:"みずのや せいや",side:"g",fee:"d",memo:"高校友人"},
+ {id:24,name:"生江 源太",kana:"いくえ げんた",side:"g",fee:"d",memo:"高校友人"},
+ {id:25,name:"雨宮 杏菜",kana:"あめみや あんな",side:"g",fee:"d",memo:"知人"},
+ {id:26,name:"木下 美咲",kana:"きのした みさき",side:"b",fee:"d",memo:"職場友人"},
+ {id:27,name:"木下 美咲(夫)",kana:"きのした みさき おっと",side:"b",fee:"d",memo:"職場友人"}
+];
+var guests=load(),filter="all",query="";
+function load(){try{var s=localStorage.getItem(KEY);if(s){var a=JSON.parse(s);if(Array.isArray(a))return a}}catch(e){}return sample.map(function(g){return Object.assign({in:false},g,{fee:g.fee||"d"})})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(guests))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return String(s||"").toLowerCase().replace(/[\s　]/g,"")}
+function render(){
+ var done=guests.filter(function(g){return g.in}).length;
+ document.getElementById("n-in").textContent=done;
+ document.getElementById("n-all").textContent=guests.length;
+ var paid=guests.filter(function(g){return g.in&&g.fee==="p"}).length,unp=guests.filter(function(g){return g.in&&g.fee!=="p"}).length;
+ document.getElementById("n-paid").textContent=paid;
+ document.getElementById("n-amt").textContent=(paid*7000).toLocaleString("ja-JP");
+ document.getElementById("n-unpaid").textContent=unp;
+ document.getElementById("n-cash").textContent=guests.filter(function(g){return g.in&&g.fee==="p"&&g.method==="cash"}).length;
+ document.getElementById("n-pp").textContent=guests.filter(function(g){return g.in&&g.fee==="p"&&g.method==="paypay"}).length;
+ document.getElementById("bar").style.width=(guests.length?done/guests.length*100:0)+"%";
+ var qq=norm(query);
+ var rows=guests.filter(function(g){
+  if(filter==="todo"&&g.in)return false;
+  if(filter==="done"&&!g.in)return false;
+  
+  return !qq||norm(g.name+g.kana).indexOf(qq)>-1;
+ });
+ var el=document.getElementById("list");
+ if(!rows.length){el.innerHTML='<div class="empty">該当するゲストがいません。<br>名前を変えて検索するか、「＋ 追加」で登録してください。</div>';return}
+ rows.sort(function(a,b){return a.side===b.side?String(a.kana||a.name).localeCompare(String(b.kana||b.name),"ja"):(a.side==="g"?-1:1)});
+ var last="";
+ el.innerHTML=rows.map(function(g){var h="";if(g.side!==last){last=g.side;h='<h2 class="sec '+(g.side==="b"?'s-b">新婦側':'s-g">新郎側')+'</h2>'}
+  return h+'<div class="g'+(g.in?' in':'')+'"><button class="tap" data-t="'+g.id+'" aria-pressed="'+g.in+'"><span class="chk">✓</span><span><div class="nm">'+esc(g.name)+'</div>'+(g.kana?'<div class="kn">'+esc(g.kana)+'</div>':'')+'<div class="tags"><span class="tag '+(g.side==="b"?'t-b">新婦側':'t-g">新郎側')+'</span>'+(g.fee==="p"?'<span class="tag t-p">会費済'+(g.method==="paypay"?'・PayPay':g.method==="cash"?'・現金':'')+'</span>':g.fee==="d"&&g.in?'<span class="tag t-d">未集金</span>':'')+'</div>'+(g.memo?'<div class="memo">'+esc(g.memo)+'</div>':'')+'</span></button>'+'</div>';
+ }).join("");
+}
+function find(id){for(var i=0;i<guests.length;i++)if(String(guests[i].id)===String(id))return guests[i]}
+document.getElementById("list").addEventListener("click",function(e){
+ var t=e.target.closest("[data-t]"),p=e.target.closest("[data-p]"),g;
+ if(p){g=find(p.getAttribute("data-p"));if(g){g.fee="p";save();render()}return}
+ if(t){g=find(t.getAttribute("data-t"));if(g)openPay(g)}
+});
+document.getElementById("q").addEventListener("input",function(e){query=e.target.value;render()});
+document.getElementById("tabs").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;filter=b.getAttribute("data-f");
+ [].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-pressed",x===b)});render();
+});
+var dAdd=document.getElementById("d-add"),dReset=document.getElementById("d-reset"),dPay=document.getElementById("d-pay"),cur=null;
+function openPay(g){cur=g;document.getElementById("p-name").textContent=g.name+" さん";document.getElementById("p-undo").style.display=g.in?"":"none";document.getElementById("p-step1").style.display="flex";document.getElementById("p-step2").style.display="none";dPay.showModal()}
+function pay(v,m){if(!cur)return;cur.in=true;cur.fee=v;cur.method=m||"";save();render();dPay.close();try{if(navigator.vibrate)navigator.vibrate(20)}catch(x){}}
+document.getElementById("p-yes").onclick=function(){document.getElementById("p-step1").style.display="none";document.getElementById("p-step2").style.display="block"};
+document.getElementById("p-cash").onclick=function(){pay("p","cash")};
+document.getElementById("p-pp").onclick=function(){pay("p","paypay")};
+document.getElementById("p-back").onclick=function(){document.getElementById("p-step1").style.display="flex";document.getElementById("p-step2").style.display="none"};
+document.getElementById("p-no").onclick=function(){pay("d")};
+document.getElementById("p-undo").onclick=function(){if(cur){cur.in=false;cur.fee="d";cur.method="";save();render()}dPay.close()};
+document.getElementById("b-add").onclick=function(){dAdd.showModal()};
+document.getElementById("b-reset").onclick=function(){dReset.showModal()};
+[].forEach.call(document.querySelectorAll("[data-close]"),function(b){b.onclick=function(){b.closest("dialog").close()}});
+document.getElementById("a-save").onclick=function(){
+ var n=document.getElementById("a-name").value.trim();if(!n){document.getElementById("a-name").focus();return}
+ guests.push({id:Date.now(),name:n,kana:document.getElementById("a-kana").value.trim(),side:document.getElementById("a-side").value,fee:document.getElementById("a-fee").value,memo:document.getElementById("a-memo").value.trim(),in:false});
+ ["a-name","a-kana","a-memo"].forEach(function(i){document.getElementById(i).value=""});
+ save();render();dAdd.close();
+};
+document.getElementById("r-ok").onclick=function(){guests.forEach(function(g){g.in=false;g.fee="d";g.method=""});save();render();dReset.close()};
+render();
+})();
+</script>
+</body>
+</html>
